@@ -1,0 +1,118 @@
+# Whitelist: publish only the live site and the assets it references (regenerate when adding media)
+*
+!*/
+!.gitignore
+!vercel.json
+!/index.html
+!/style.css
+!/about.js
+!/activate.js
+!/avatar.js
+!/casestudy.js
+!/cursor.js
+!/lab.js
+!/loader.js
+!/main.js
+!/projects.js
+!/router.js
+!/screens.js
+!/wordmark.js
+!/work.js
+!/images/GHOST FESTIVAL/BRIDGING TWO WORLDS.mp4
+!/images/GHOST FESTIVAL/HAND VIDEO.mp4
+!/images/GHOST FESTIVAL/HERO IMAGE.png
+!/images/GHOST FESTIVAL/Headset view gameplay.mp4
+!/images/GHOST FESTIVAL/ceremonial part.mp4
+!/images/GHOST FESTIVAL/ceremonial presence.png
+!/images/ISOHEART/3D MODELS.png
+!/images/ISOHEART/COVERPAGE NEW/PROJECT NAME/HIGH CONCEPT.png
+!/images/ISOHEART/DESIGN ONE_ DESIGN DRAWING 2.png
+!/images/ISOHEART/DESIGN ONE_ DESIGN DRAWING.png
+!/images/ISOHEART/POSTER MEDIA DESIGN.png
+!/images/ISOHEART/TARGET AUDIENCE 2.png
+!/images/ISOHEART/isoheart final VIDEO-web.mp4
+!/images/ISOHEART/picture with professor.jpeg
+!/images/ISOHEART/poc poster with esp32.jpeg
+!/images/LUMINARIA/ARTISTIC INSPIRATION.png
+!/images/LUMINARIA/CONCEPT DEVELOPMENT-crop.jpg
+!/images/LUMINARIA/DEMO VIDEO-web.mp4
+!/images/LUMINARIA/EXHIBITION IMAGE.jpeg
+!/images/LUMINARIA/LED TEST.mp4
+!/images/LUMINARIA/SHORT DEMO.mp4
+!/images/LUMINARIA/generative visual.mp4
+!/images/LUMINARIA/hardwaredesign.png
+!/images/LUMINARIA/listening through ai.mp4
+!/images/LUMINARIA/luminaria hero image.png
+!/images/LUMINARIA/reveal through hand.mp4
+!/images/LUMINARIA/touchdesignerscript.png
+!/images/L’ATELIER/AVATAR GUIDE.mp4
+!/images/L’ATELIER/Blender env.png
+!/images/L’ATELIER/DRAWING FUNCTION 2.mp4
+!/images/L’ATELIER/ENVIRONMENT.mp4
+!/images/L’ATELIER/GROUP PHOTO.jpeg
+!/images/L’ATELIER/LAATLIERHEROIMAGE.png
+!/images/L’ATELIER/Latelier DEMO-web.mp4
+!/images/L’ATELIER/OBJECT REVEAL.mp4
+!/images/L’ATELIER/REFERENCE-crop.jpg
+!/images/MYTH OF THE NIGHT/COVER-wide.jpg
+!/images/MYTH OF THE NIGHT/attacker.png
+!/images/MYTH OF THE NIGHT/defender.png
+!/images/MYTH OF THE NIGHT/flowchart.png
+!/images/MYTH OF THE NIGHT/spatial image.png
+!/images/MYTH OF THE NIGHT/stages.png
+!/images/MYTH OF THE NIGHT/two different perspectives.png
+!/images/MYTH OF THE NIGHT/two identies.png
+!/images/POPPI/APP_PROTOTYPE-web.mp4
+!/images/POPPI/CHATCLIP-phone.jpg
+!/images/POPPI/CHATCLIP-phone.mp4
+!/images/POPPI/CONCEPT PIC 1.png
+!/images/POPPI/CONCEPT PIC 2.png
+!/images/POPPI/CONCEPT PIC 3.png
+!/images/POPPI/CONCEPT PIC 4.png
+!/images/POPPI/FIGURETRADINGCLIP-phone.jpg
+!/images/POPPI/FIGURETRADINGCLIP-phone.mp4
+!/images/POPPI/HOMEPAGECLIP-phone.jpg
+!/images/POPPI/HOMEPAGECLIP-phone.mp4
+!/images/POPPI/POPPI HERO IMAGE-wide.jpg
+!/images/SKYTHREAD/CINEMATIC TRANSITIONS.mp4
+!/images/SKYTHREAD/Ephesus-crop.jpg
+!/images/SKYTHREAD/GUIDED EXPLORATIONS.mp4
+!/images/SKYTHREAD/OLFACTORY INTEGRATION.mp4
+!/images/SKYTHREAD/PROTOTYPE VIDEO.mp4
+!/images/SKYTHREAD/SKYTHREAD HERO IMAGE.png
+!/images/SKYTHREAD/golf caye island-crop.jpg
+!/images/SKYTHREAD/monoglian YURT-crop.jpg
+!/images/SKYTHREAD/physical atmosphere.jpeg
+!/images/SKYTHREAD/snippet of game.mp4
+!/images/WWB LOGO.png
+!/images/about-character.png
+!/images/avatar-run.png
+!/images/logo-bitmap.png
+!/images/screen-loading.png
+!/images/sd card design/ghost-festival-crop.webp
+!/images/sd card design/graduation-project-crop.webp
+!/images/sd card design/isoheart-crop.webp
+!/images/sd card design/latelier-crop.webp
+!/images/sd card design/luminaria-crop.webp
+!/images/sd card design/poppi-crop.webp
+!/images/sd card design/skythread-crop.webp
+!/images/sd card design/the-myth-of-the-night-crop.webp
+!/images/sd card design/the-world-was-brighter-crop.webp
+!/images/wwb/LIVE VISUAL.mp4
+!/images/wwb/fragment cloud.png
+!/images/wwb/kids/kid eight.png
+!/images/wwb/kids/kid five.png
+!/images/wwb/kids/kid four.png
+!/images/wwb/kids/kid nine.png
+!/images/wwb/kids/kid one.png
+!/images/wwb/kids/kid seven.png
+!/images/wwb/kids/kid six.png
+!/images/wwb/kids/kid three.png
+!/images/wwb/kids/kid two.png
+!/images/wwb/videos/garden.mp4
+!/images/wwb/videos/office.mp4
+!/images/wwb/videos/prototypeimage.png
+!/images/wwb/videos/prototypevideo1.mp4
+!/images/wwb/videos/prototypevideo2.mp4
+!/models_live/console_glass.glb
+!/models_live/sd-card_glass.glb
