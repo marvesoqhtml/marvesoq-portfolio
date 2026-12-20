@@ -1,0 +1,100 @@
+/* MARVESOQ® — MOBILE ADAPTATION (phones, portrait). Loaded only via <link media="(max-width:760px)">.
+   Desktop is locked: style.css is never edited for mobile; everything here is additive and phone-scoped. */
+/* 13 · PHONE PORTRAIT (≤760px) — native single-column layer; desktop rules above are untouched.
+   Safe areas (Dynamic Island / home indicator) via env(); no fixed viewport heights or snapping in case studies. */
+@media (max-width:760px){
+  :root{--margin:max(5vw,env(safe-area-inset-left),env(safe-area-inset-right))}
+  .nav{padding-top:calc(env(safe-area-inset-top) + 14px)}
+  .nav::before{top:0}
+  .trail{display:none}
+  html,body{overflow-x:clip}
+  .site{grid-template-columns:minmax(0,1fr)}
+  .pj-title{font-size:12vw;overflow-wrap:anywhere}
+  /* HOME: room between the role list and the wordmark labels */
+  .home{padding-bottom:30px}
+  .wordmark__label{font-size:10px;gap:6px}
+  /* WORK */
+  .work{height:100svh;padding:calc(env(safe-area-inset-top) + 96px) var(--margin) calc(env(safe-area-inset-bottom) + 18px)}
+  .wk-title{font-size:13.5vw}
+  .ab-title{font-size:11vw}
+  .wk-bar{column-gap:12px;font-size:11px}
+  .wk-now{flex-wrap:wrap;justify-content:center;row-gap:.2em;text-align:center}
+  .wk-name{margin-left:0;flex-basis:100%}
+  .wk-hint{display:none}
+  .wk-arrow{width:48px;height:44px}
+  /* ABOUT */
+  .about{padding:calc(env(safe-area-inset-top) + 96px) var(--margin) calc(env(safe-area-inset-bottom) + 24px);font-size:14px}
+  .ab-grid{display:block}
+  .ab-col{padding:24px 0}
+  .ab-col--c,.ab-col--r{padding:24px 0;border-left:0;border-top:1px solid var(--a-rule)}
+  .ab-col--l{padding-right:0}
+  .ab-visual{height:auto;min-height:0;aspect-ratio:3 / 4}
+  .ab-contact{flex-wrap:wrap;gap:12px 20px;padding-top:20px}
+  .ab-contact__next{margin-left:0}
+  .ab-icon::after{display:none}
+  /* PROJECT PAGE shell */
+  .project{scroll-snap-type:none;padding:0 var(--margin) calc(env(safe-area-inset-bottom) + 32px);overscroll-behavior:contain}
+  .pj-bar{height:auto;min-height:52px;padding-top:env(safe-area-inset-top);font-size:11px;gap:12px}
+  .pj-back{padding:.7em .9em}
+  .pj-path{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .project.is-paper .pj-bar{height:auto;min-height:44px}
+  /* CASE STUDY: one column, natural height */
+  .cs{font-size:14px;line-height:1.6}
+  .cs-sec,.cs-sec--hero{min-height:0;padding:28px 0 44px;scroll-snap-align:none}
+  .cs .cs-sec>.cs-sys+*{margin-top:0}
+  .cs .cs-sec>:last-child{margin-bottom:0}
+  .cs-sys,.cs-sec--hero .cs-sys{margin-bottom:20px;gap:1em}
+  .cs-sys span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cs .cs-hero,.cs .cs-two{grid-template-columns:minmax(0,1fr);row-gap:16px}
+  .cs .cs-hero>*,.cs .cs-two>*{grid-column:1 / -1}
+  .cs-title{font-size:clamp(34px,10.5vw,46px);max-width:none}
+  .cs-question,.cs-mod__title,.cs-col__title{font-size:22px;line-height:1.08}
+  /* hero media: whole image at its own proportions */
+  .cs .cs-compo--banner .cs-media,.cs .cs-compo--banner .cs-ph{height:auto;aspect-ratio:auto}
+  .cs .cs-compo--banner .cs-ph{aspect-ratio:16 / 9}
+  .cs .cs-compo--single{width:100%}
+  .cs-compo:has(.cs-cycle){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .cs-compo:has(.cs-cycle) .cs-panel{border-left:0;border-right:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
+  /* record tables: key / value rows */
+  .cs .cs-meta{grid-template-columns:minmax(0,1fr) !important}
+  .cs .cs-meta>div,.cs .cs-meta>div:first-of-type{display:grid;grid-template-columns:8.5em minmax(0,1fr);column-gap:1em;padding:.75em 1em;border-right:0;border-top:1px solid var(--rule-2)}
+  .cs .cs-meta>div:first-of-type{border-top:0}
+  .cs .cs-meta dt{margin:0}
+  .cs .cs-stats{grid-template-columns:minmax(0,1fr) !important}
+  .cs .cs-stats>div{border-left:0;border-top:1px solid var(--rule-2)}
+  .cs .cs-stats>div:first-child{border-top:0}
+  /* media pairs and process cards stack full width */
+  .cs .cs-pair{flex-direction:column;gap:16px}
+  .cs .cs-pair .cs-panel,.cs .cs-pair--land .cs-panel,.cs .cs-pair--wide .cs-panel,.cs .cs-pair--first .cs-panel{flex:none;width:100%}
+  .cs .cs-cols,.cs .cs-cols--land,.cs .cs-cols--phone{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:none;row-gap:36px;column-gap:0}
+  .cs .cs-cols--rows .cs-col{display:block;grid-row:auto}
+  .cs-col__text{max-width:none}
+  .cs .cs-cols--4 .cs-col__title{min-height:0}
+  /* POPPI phones: complete mockup, centred, tap to play */
+  .cs .cs-cols--phone{--ph:min(560px,128vw)}
+  .cs .cs-cols--phone .cs-col__fig{margin:0 auto}
+  /* outcome */
+  .cs-outcome-media,.cs .cs-sec--outwide .cs-outcome-media{width:100%}
+  .cs-slides__nav{flex-wrap:wrap;gap:.4em 1.2em;padding:.4em .6em}
+  .cs-slides__btn{padding:.8em .2em}
+  .cs-slides__dots{gap:.7em}
+  .cs-slides__dot{width:12px;height:12px}
+  /* wide diagrams: readable size, swipe sideways inside the frame */
+  .cs .cs-schematic{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .cs .cs-schematic .cs-panel__bar{position:sticky;left:0;min-width:100%}
+  .cs .cs-diagram--wide{min-width:880px}
+  .cs .cs-schematic::after{content:'← SWIPE TO VIEW DIAGRAM →';display:block;position:sticky;left:0;width:100%;padding:.5em .7em;font:500 10px/1.2 var(--font-mono);letter-spacing:.08em;color:var(--ink-2);border-top:1px solid var(--rule-2)}
+  /* footer navigation */
+  .cs-nav{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:8px;column-gap:16px}
+  .cs-nav button.cs-nav__back{grid-column:1 / -1;grid-row:1;justify-self:stretch;padding:1em}
+  .cs-nav__link b{font-size:18px}
+  /* lightbox */
+  .cs-lb__x{top:calc(env(safe-area-inset-top) + 12px);right:calc(env(safe-area-inset-right) + 12px)}
+  .cs-lb__img{max-width:96vw;max-height:80svh}
+}
+/* touch screens: no hover, so name the tap gesture */
+@media (hover:none){
+  .cs-phone__hint{font-size:0}
+  .cs-phone__hint::after{content:'▶ TAP TO PLAY';font-size:10px}
+  .cs .cs-panel--zoom::after,.cs .cs-slide--zoom::after{opacity:1;content:'⤢'}
+}

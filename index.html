@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* phones opening a project link (QR codes): show the desktop case-study layout zoomed out, pinch-zoomable */
-if (new URLSearchParams(location.search).has('project') && Math.min(screen.width, screen.height) < 768) document.querySelector('meta[name=viewport]').content = 'width=1440';</script>
 <title>MARVESOQ® — Interaction Design Portfolio</title>
 <meta name="description" content="MARVESOQ® — interaction design portfolio by Marquisha Novelo. An archive of learning through making — from graphic design to interaction design, development and creative technology.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mobile.css" media="(max-width:760px)">
 <script>/* boot screen plays on entry and refresh, not when arriving from another page of this site */
 (function(){var d=document.documentElement,n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{},r=document.referrer,internal=false;
 try{internal=n.type==='back_forward'||(n.type!=='reload'&&r&&new URL(r).origin===location.origin)}catch(e){}
