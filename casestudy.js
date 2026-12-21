@@ -1,5 +1,5 @@
 // MARVESOQ® — reusable case-study template. renderCaseStudy(project, nav) returns the page HTML from projects.js data.
-// Sections: 01 HERO · 02 CHALLENGE · 03 OUTCOME & EVIDENCE · 04 PROCESS (modules) · 05 project navigation.
+// Sections: 01 HERO · 02 CHALLENGE · 03 PROCESS · 03.1 TECHNICAL · 03.2 NARRATIVE (optional) · 04 OUTCOME (name overridable) · navigation.
 // Every missing field renders as a labelled placeholder, so nothing is invented. Media keeps its original colours.
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -20,10 +20,14 @@ function mediaInner(m, label, ratio) {
   if (m?.type === 'svg') return `<div class="cs-media cs-diagram" role="img" aria-label="${esc(m.alt || label)}">${m.svg}</div>`;   // inline diagram (trusted markup from projects.js)
   if (m && !m.src) return `<div class="cs-ph cs-ph--pending" style="aspect-ratio:${ratio}"><span class="mono">MEDIA PENDING</span></div>`;   // slot known, asset not yet supplied
   if (!m) return `<div class="cs-ph" style="aspect-ratio:${ratio}"><i></i><i></i><i></i><i></i><span class="mono">[ PLACEHOLDER ]<br>${esc(label)}</span></div>`;
-  if (m.type === 'video') return `<video class="cs-media" src="${esc(m.src)}" ${m.poster ? `poster="${esc(m.poster)}"` : ''} muted loop playsinline preload="auto" aria-label="${esc(m.alt || label)}"></video>`;
+  // m.sequence: several clips in one frame, played back to back and repeated (mountVideos)
+  if (m.type === 'video') return `<video class="cs-media" src="${esc(m.src)}" poster="${esc(posterOf(m))}"${m.sequence ? ` data-seq="${esc(m.sequence.join('|'))}"` : ''} muted ${m.sequence ? '' : 'loop '}playsinline preload="auto" aria-label="${esc(m.alt || label)}"></video>`;
   const st = (m.fit ? `object-fit:${m.fit};` : '') + (m.position ? `object-position:${m.position};` : '') + (m.bg ? `background:${m.bg};` : '');   // optional per-image fit / crop / fill
   return `<img class="cs-media" src="${esc(m.src)}" alt="${esc(m.alt || '')}"${st ? ` style="${esc(st)}"` : ''} loading="lazy">`;
 }
+
+// poster frame for a video: explicit m.poster, else the generated <video name>.poster.webp beside it
+const posterOf = m => m.poster || m.src.replace(/\.mp4$/i, '.poster.webp');
 
 let FILE = '';                                    // archive id of the page being rendered, e.g. FILE_08
 const section = (n, name, body, cls = '') =>
@@ -47,7 +51,7 @@ export function renderCaseStudy(p, { prev, next, total }) {
   // record fields: ROLE, TOOLS, PROJECT TYPE always shown (placeholder if empty); YEAR shown unless DURATION is given;
   // DURATION and TEAM are optional and appear only when filled in. Columns adapt to the number of fields.
   const fields = [['ROLE', M.role], ['TOOLS', M.tools], M.duration || 'duration' in M ? ['DURATION', M.duration] : ['YEAR', M.year], ['PROJECT TYPE', M.type],
-    ...('team' in M ? [['TEAM', M.team]] : [])];   // a key set to null shows as PENDING
+    ...('team' in M ? [['TEAM', M.team]] : []), ...('status' in M ? [['STATUS', M.status]] : [])];   // STATUS optional   // a key set to null shows as PENDING
   const cells = (list, ph = k => k) => list
     .map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${v ? (Array.isArray(v) ? v.map(esc).join('<br>') : esc(v)) : `<span class="cs-ph-inline mono">[ ${ph(k)} ]</span>`}</dd></div>`).join('');
   const metaRow = cells(fields, k => M.pending ? 'PENDING' : k);
@@ -74,14 +78,14 @@ export function renderCaseStudy(p, { prev, next, total }) {
           <h1 class="pj-title cs-title">${esc(c.title || p.title)}</h1>
           <div class="cs-hero__intro cs-prose">${text(c.intro, 'PROJECT INTRODUCTION')}</div>
         </div>
-        <div class="cs-compo${single ? ' cs-compo--single' : ''}${single && c.hero.banner ? ' cs-compo--banner' : ''}${single && c.hero.fit === 'contain' ? ' cs-compo--contain' : ''}"${single ? ` style="--r:${c.hero.ratio || 16 / 9};--pos:${c.hero.position || '50% 50%'};--bt:calc(${c.hero.trim || '0px'})${c.hero.bg ? `;--hbg:${c.hero.bg}` : ''}"` : ''}>${c.hero?.type === 'cycle' ? cyclePanels(c.hero) : single ? media(c.hero, 'HERO IMAGE OR VIDEO', 'auto', ref()) : [media(c.hero, 'HERO IMAGE OR VIDEO', 'auto', ref(), 2.6),
+        <div class="cs-compo${single ? ' cs-compo--single' : ''}${single && c.hero.banner ? ' cs-compo--banner' : ''}${single && c.hero.fit === 'contain' ? ' cs-compo--contain' : ''}"${single ? ` style="--r:${c.hero.ratio || 16 / 9};--pos:${c.hero.position || '50% 50%'};--bt:calc(${c.hero.trim || '0px'})${c.hero.bg ? `;--hbg:${c.hero.bg}` : ''}"` : ''}>${c.hero?.type === 'cycle' ? cyclePanels(c.hero) : single ? media(c.hero, 'HERO IMAGE OR VIDEO', c.hero.banner && !c.hero.src ? '16 / 9' : 'auto', ref()) : [media(c.hero, 'HERO IMAGE OR VIDEO', 'auto', ref(), 2.6),
           ...(c.artifacts || []).map((a, i) => media(a, `SUPPORTING ARTIFACT ${i + 1}`, 'auto', ref(), [1, .72, 1.15, .86][i % 4]))].join('')}</div>
         <dl class="cs-meta" style="grid-template-columns:repeat(${fields.length},1fr)"><p class="cs-meta__id mono">RECORD ${FILE}</p>${metaRow}</dl>`, 'cs-sec--hero')}
 
       ${section(2, 'CHALLENGE', `
         <div class="cs-two">
           <p class="cs-question">${c.challenge?.question ? esc(c.challenge.question) : `<span class="cs-ph-inline mono">[ PLACEHOLDER — CENTRAL DESIGN QUESTION ]</span>`}</p>
-          <div class="cs-prose">${text(c.challenge?.text, 'SUPPORTING EXPLANATION')}</div>
+          <div class="cs-prose">${text(c.challenge?.text, 'SUPPORTING EXPLANATION')}${c.challenge?.link ? xlink(c.challenge.link, prev) : ''}</div>
         </div>
         ${c.challenge?.textOnly ? ((c.challenge.media || []).forEach(ref), '') : c.challenge?.items ? columns({ ...c.challenge, title: '' }, 'cs-cols--challenge') : !c.challenge || !('media' in c.challenge) ? '' : Array.isArray(c.challenge.media)
           ? `<div class="cs-wide cs-pair${c.challenge.fit === 'cover' ? ' cs-pair--cover' : ''}${c.challenge.ratio ? ` cs-pair--land" style="--pr:${c.challenge.ratio}` : ''}">${c.challenge.media.map(m => media(m, 'SUPPORTING VISUAL', c.challenge.ratio || '1 / 1', ref())).join('')}</div>`   // challenge.ratio: landscape pair, e.g. '4 / 3'
@@ -100,7 +104,14 @@ export function renderCaseStudy(p, { prev, next, total }) {
           : c.technical.textOnly ? ((c.technical.media || []).forEach(ref), '')   // no media pair; its asset numbers stay reserved
           : c.technical.media ? `<div class="cs-wide cs-pair cs-pair--tech${c.technical.mediaRatio ? ' cs-pair--wide' : ''}"${c.technical.mediaTrim ? ` style="--mt:calc(${c.technical.mediaTrim})"` : ''}>${c.technical.media.map(m => media(m, 'SUPPORTING VISUAL', c.technical.mediaRatio || '1 / 1', ref())).join('')}</div>` : ''}`}`, `cs-sec--tech${c.technical.textOnly ? ' cs-sec--text' : ''}`) : ''}
 
-      ${section(4, 'OUTCOME & EVIDENCE', `
+      ${c.narrative ? section('3.2', c.narrative.name || 'NARRATIVE', `
+        <div class="cs-two">
+          <p class="cs-question">${esc(c.narrative.title)}</p>
+          <div class="cs-prose">${c.narrative.note ? `<p class="cs-col__note mono">${esc(c.narrative.note)}</p>` : ''}</div>
+        </div>
+        ${columns({ ...c.narrative, title: '' })}`) : ''}
+
+      ${section(4, c.outcome?.name || 'OUTCOME & EVIDENCE', `
         <div class="cs-two">
           <p class="cs-question">${c.outcome?.title ? esc(c.outcome.title) : `<span class="cs-ph-inline mono">[ PLACEHOLDER — OUTCOME HEADING ]</span>`}</p>
           <div class="cs-prose">${text(c.outcome?.text, 'FINAL EXPERIENCE DESCRIPTION')}</div>
@@ -116,6 +127,9 @@ export function renderCaseStudy(p, { prev, next, total }) {
     </article>`;
 }
 
+// link to another case study by slug, e.g. a previous iteration; uses the in-page swap when it is the previous project
+const xlink = (l, prev) => `<p class="cs-col__note mono"><a class="cs-xlink" href="?project=${esc(l.slug)}"${prev?.slug === l.slug ? ` data-go="${prev.index}"` : ''} style="color:inherit;text-decoration:none">${esc(l.label)}</a></p>`;
+
 // ── hero mode 'cycle': N fixed panels that rotate through a larger image set (no duplicates on screen at once).
 // hero: { type: 'cycle', images: [src…], panels: 5, interval: 1000, stagger: 90, ratios: [w/h per panel], caption }
 // panel label follows the image on display: <label>_01 … <label>_09 (label defaults to IMAGE)
@@ -130,6 +144,10 @@ const cyclePanels = h => {
 
 // call after the page HTML is in the DOM; returns a stop() function
 export function mountCaseStudy(root, p) {
+  // cross-links to another case study: plain click swaps in place (router's [data-go]); modified clicks open the permanent URL natively
+  root.querySelectorAll('a.cs-xlink[data-go]').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) e.stopImmediatePropagation(); else e.preventDefault();
+  }));
   const stopVideo = mountVideos(root), stopCycle = mountCycle(root, p), stopPhones = mountPhones(root);
   mountSlides(root);
   const stopZoom = mountZoom(root);
@@ -142,6 +160,10 @@ function mountVideos(root) {
   const vids = [...root.querySelectorAll('video.cs-media')];
   if (!vids.length) return () => {};
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vids.forEach(v => { v.controls = true; }); return () => {}; }
+  vids.filter(v => v.dataset.seq).forEach(v => {   // sequence: next clip on end, wrapping around
+    const list = v.dataset.seq.split('|'); let i = 0;
+    v.addEventListener('ended', () => { i = (i + 1) % list.length; v.src = list[i]; v.play().catch(() => {}); });
+  });
   const group = v => { const g = v.closest('.cs-pair, .cs-cols'); return g ? [...g.querySelectorAll('video')] : [v]; };   // a pair or process row plays together
   const io = new IntersectionObserver(es => es.forEach(e => group(e.target).forEach(v => {
     if (e.isIntersecting) { if (v.paused) v.play().catch(() => {}); } else v.pause();
@@ -210,7 +232,7 @@ const slideshow = items => {
       !m.src
         ? `<div class="cs-ph cs-slide__media" style="aspect-ratio:auto"><span class="mono">MEDIA PENDING</span></div>`
         : m.type === 'video'
-        ? `<video class="cs-slide__media" src="${esc(m.src)}" controls playsinline preload="${i ? 'none' : 'metadata'}" aria-label="${esc(m.alt || m.caption || '')}"></video>`
+        ? `<video class="cs-slide__media" src="${esc(m.src)}" poster="${esc(posterOf(m))}" controls playsinline preload="${i ? 'none' : 'metadata'}" aria-label="${esc(m.alt || m.caption || '')}"></video>`
         : `<img class="cs-slide__media" src="${esc(m.src)}" alt="${esc(m.alt || '')}"${m.fit || m.position ? ` style="${m.fit ? `object-fit:${esc(m.fit)};` : ''}${m.position ? `object-position:${esc(m.position)}` : ''}"` : ''} loading="lazy">`}</div>`).join('')}</div>   <!-- optional per-slide fit / position -->
     <div class="cs-slides__nav mono"${n > 1 ? '' : ' hidden'}>   <!-- one asset: no navigation -->
       <button type="button" class="cs-slides__btn" data-step="-1" aria-label="Previous">← PREV</button>

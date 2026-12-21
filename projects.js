@@ -410,7 +410,55 @@ const LIST = [
           media: { type: 'image', src: 'images/wwb/ARDUINO.jfif', caption: 'ARDUINO', alt: 'Arduino with ultrasonic sensor' } },
       ] },
     } },
-  { slug: 'graduation-project',     title: 'GRADUATION PROJECT',     status: 'IN DEVELOPMENT' },   // official title pending
+  { slug: 'graduation-project',     title: 'GRADUATION PROJECT',     status: 'IN DEVELOPMENT',   // WORK label + SD card unchanged; case-study title below
+    // Graduation project, ongoing development branching from FILE_08. Media from images/wwb27 (A01–A12).
+    caseStudy: {
+      title: 'THE WORLD WAS BRIGHTER / 27',
+      intro: 'An experimental VR narrative exploring childhood memory through immersive point-cloud environments, spatial storytelling and real-time visual transformations.',
+      hero: { type: 'image', src: 'images/wwb27/hero image.png', ratio: 16 / 9, banner: true, fit: 'contain', bg: '#000', position: '50% 50%', caption: 'HERO IMAGE', alt: 'Grayscale 3D figure of a child seated on a chair against black' },   // A01, contain keeps the whole figure
+      meta: { role: 'Interaction Design & Technical Development', tools: 'Unity 6, C#, HLSL, Meta Quest 3', duration: '2026 — 2027',
+              type: 'Experimental VR Narrative', status: 'IN DEVELOPMENT' },
+      challenge: { question: 'What if we could step inside a memory rather than simply observe it?',
+        text: 'Building upon the original interactive installation, this graduation project investigates how childhood memories can be experienced as immersive three-dimensional environments. By bringing PLY-based point clouds into virtual reality, the project explores how fragmented geometry, color and spatial transformations can communicate the emotional qualities of remembering.',
+        link: { slug: 'the-world-was-brighter', label: 'PREVIOUS ITERATION — FILE_08 THE WORLD WAS BRIGHTER →' },
+        ratio: '16 / 9',                                          // landscape pair (16:9 sources)
+        media: [                                                  // A02, A03
+          { type: 'video', src: 'images/wwb27/ON SCREEN CLIP-web.mp4', caption: 'OBSERVING MEMORY — ORIGINAL 2026 INSTALLATION', alt: 'Original screen-based installation' },
+          { type: 'video', src: 'images/wwb27/INHABITING MEMORY-web.mp4', caption: 'INHABITING MEMORY — 2027 VR DEVELOPMENT', alt: 'VR point-cloud environment in development' },
+        ] },
+      process: { title: 'Designing memory as an inhabitable space.', align: 'rows', items: [   // A04–A07
+        { label: 'SPATIAL REPRESENTATION', media: { type: 'video', src: 'images/wwb27/PLY ENVIRONMENT-web.mp4', caption: 'SPATIAL REPRESENTATION', alt: 'PLY point-cloud environment' }, title: 'From pixels to space',
+          text: 'Exploring PLY-based point clouds as immersive environments rather than screen-based visual representations.' },
+        { label: 'SHADER DEVELOPMENT', media: { type: 'video', src: 'images/wwb27/reconstructing-web.mp4', sequence: ['images/wwb27/reconstructing-web.mp4', 'images/wwb27/reconstructing 2-web.mp4'], caption: 'SHADER DEVELOPMENT', alt: 'Point clouds dissolving and reconstructing' }, title: 'Recon\u00ADstructing memory',   // soft hyphen: breaks only if the column is too narrow
+          text: 'Developing visual transitions that allow point clouds and conventional 3D objects to dissolve and reconstruct.' },
+        { label: 'EMBODIED INTERACTION', media: { type: 'video', src: 'images/wwb27/INTERACTING FROM WITHIN-web.mp4', caption: 'EMBODIED INTERACTION', alt: 'Hand-driven interaction in VR' }, title: 'Interacting from within',
+          text: 'Exploring hand-driven interactions that allow viewers to influence the visual state of fragmented memories.' },
+        { label: 'SPATIAL STORYTELLING', media: { type: 'video', src: 'images/wwb27/MOVEMENT WITHOUT LOCOMOTION-web.mp4', caption: 'SPATIAL STORYTELLING', alt: 'Environment transforming around a stationary viewer' }, title: 'Movement without locomotion',
+          text: 'Investigating cinematic transitions through environmental transformations around a stationary viewer.' },
+      ] },
+      technical: { name: 'TECHNICAL EXPLORATION', title: 'Rendering memory in virtual reality.',
+        text: 'The project investigates a hybrid rendering approach combining PLY point clouds, conventional 3D models, custom shaders and cinematic sequencing within a real-time VR environment.',
+        caption: 'CURRENT TECHNICAL EXPLORATION', aspect: '1200 / 210', alt: 'PLY point clouds and OBJ/FBX models, Unity 6 URP, PCX rendering and custom HLSL shaders, C# interaction and Unity Timeline, OpenXR on Meta Quest 3',
+        svg: '<svg viewBox="0 0 1200 150" xmlns="http://www.w3.org/2000/svg"><defs><marker id="sky-arw2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2400FF"/></marker></defs><text x="2" y="12" class="t3" text-anchor="start" style="text-anchor:start">CURRENT TECHNICAL EXPLORATION — IN DEVELOPMENT, NOT YET VALIDATED</text><rect x="2" y="34" width="196" height="96" class="bn"/><text x="100" y="62" class="t3">INPUT</text><text x="100" y="86" class="t1">PLY POINT CLOUDS</text><text x="100" y="106" class="t2">+ OBJ / FBX MODELS</text><path d="M198 82H249" class="l a"/><rect x="253" y="34" width="196" height="96" class="bn"/><text x="351" y="62" class="t3">ENGINE</text><text x="351" y="86" class="t1">UNITY 6</text><text x="351" y="106" class="t2">URP</text><path d="M449 82H500" class="l a"/><rect x="504" y="34" width="196" height="96" class="bn"/><text x="602" y="62" class="t3">RENDERING</text><text x="602" y="86" class="t1">PCX RENDERING</text><text x="602" y="106" class="t2">+ CUSTOM HLSL SHADERS</text><path d="M700 82H751" class="l a"/><rect x="755" y="34" width="196" height="96" class="bn"/><text x="853" y="62" class="t3">LOGIC</text><text x="853" y="86" class="t1">C# INTERACTION</text><text x="853" y="106" class="t2">+ UNITY TIMELINE</text><path d="M951 82H1002" class="l a"/><rect x="1006" y="34" width="196" height="96" class="bn"/><text x="1104" y="62" class="t3">OUTPUT</text><text x="1104" y="86" class="t1">OPENXR</text><text x="1104" y="106" class="t2">META QUEST 3</text></svg>' },
+      narrative: { name: 'NARRATIVE EXPERIENCE', title: 'A journey through fragmented childhood memories.', note: 'PLANNED NARRATIVE SEQUENCE — IN DEVELOPMENT',
+        items: [                                                  // A08–A10
+          { kicker: 'CHAPTER 01 / THE VENDING MACHINE', media: { type: 'video', src: 'images/wwb27/vending machine-web.mp4', caption: 'PLANNED — CHAPTER 01', alt: 'Vending machine memory scene in development' },
+            text: 'Familiar childhood objects dissolve and reconstruct as the viewer enters a fragmented memory.' },
+          { kicker: 'CHAPTER 02 / THE FERRIS WHEEL', media: { type: 'video', src: 'images/wwb27/THE FERRIS WHEEL-web.mp4', caption: 'PLANNED — CHAPTER 02', alt: 'Ferris wheel memory scene in development' },
+            text: 'Sequential illumination reveals a remembered encounter before the surrounding environment transforms.' },
+          { kicker: 'CHAPTER 03 / THE CAROUSEL', media: { type: 'image', src: 'images/wwb27/carasoul td version.png', caption: 'TD VISUAL STUDY — NOT VR GAMEPLAY', alt: 'TouchDesigner point-cloud study of a carousel at night' },
+            text: 'Points and light gradually reconstruct another childhood memory.' },
+        ] },
+      outcome: { name: 'CURRENT DEVELOPMENT', title: 'From observing memories to inhabiting them.',
+        text: 'Currently in development, the project investigates how point-cloud rendering, custom visual effects and spatial storytelling can transform childhood memories into immersive VR environments. Ongoing development focuses on memory reconstruction, viewer interaction, cinematic transitions and real-time rendering performance.',
+        media: [                                                  // A11–A12 slideshow
+          { type: 'video', src: 'images/wwb27/current deveolopment clip 1-web.mp4', caption: 'CURRENT DEVELOPMENT — CLIP 01', alt: 'Current VR development, clip 1' },
+          { type: 'video', src: 'images/wwb27/current development 2-web.mp4', caption: 'CURRENT DEVELOPMENT — CLIP 02', alt: 'Current VR development, clip 2' },
+        ],
+        record: { title: 'PROJECT RECORD', fields: [['PROJECT', 'Graduation Project'], ['PERIOD', '2026–2027'], ['INSTITUTION', 'Taipei Tech'],
+          ['STATUS', 'IN DEVELOPMENT'], ['PREVIOUS ITERATION', 'FILE_08 — THE WORLD WAS BRIGHTER']] },
+        evidence: [] },
+    } },
 ];
 // Withdrawn from the active archive (not shown anywhere); its assets are kept. Move it back into LIST to restore it.
 export const ARCHIVED = [
