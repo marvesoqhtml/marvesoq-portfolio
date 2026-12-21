@@ -19,7 +19,7 @@ export const ABOUT = {
   ],
   toolkitQuick: ['Ps', 'Ai', 'Fg', 'C#', 'Py', 'Un', 'UE', 'Ar'],   // compact default selection
   education: [
-    { school: 'NATIONAL TAIPEI UNIVERSITY OF TECHNOLOGY', years: '2023–2027', program: 'Interaction Design and Innovation',
+    { school: 'NATIONAL TAIPEI UNIVERSITY OF TECHNOLOGY', years: '2023–2027', degree: 'Bachelor of Science (B.Sc.) — Expected 2027', program: 'Interaction Design and Innovation',
       stats: [['4.00', 'CURRENT CGPA'], ['#01', 'CLASS RANK', true]] },
     { school: "ST. JOHN'S COLLEGE JUNIOR COLLEGE", years: '2021–2023', program: 'Associate in Arts — Commercial Graphic Design',
       stats: [['3.94', 'CGPA']], note: 'Highest in Humanities Department' },
@@ -88,7 +88,7 @@ export function renderAbout(root) {
   const right = [
     block(4, 'EDUCATION', A.education.map(e => `<div class="ab-edu">
       <div class="ab-edu__head"><p class="ab-strong mono">${esc(e.school)}</p><p class="ab-years mono">${esc(e.years)}</p></div>
-      <p class="ab-edu__prog">${esc(e.program)}</p>
+      ${e.degree ? `<p class="ab-edu__prog">${esc(e.degree)}</p>` : ''}<p class="ab-edu__prog">${esc(e.program)}</p>
       <div class="ab-edu__stats">${e.stats.map(([v, l, hi]) => `<p class="ab-num${hi ? ' is-hi' : ''}"><b>${esc(v)}</b><span class="mono">${esc(l)}</span></p>`).join('')}</div>
       ${e.note ? `<p class="ab-note mono">${esc(e.note)}</p>` : ''}</div>`).join('')
       + `<details class="ab-more"><summary class="mono" data-open="[ ACADEMIC RECORD & AWARDS − ]">[ ACADEMIC RECORD & AWARDS + ]</summary>
