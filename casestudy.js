@@ -150,8 +150,60 @@ export function mountCaseStudy(root, p) {
   }));
   const stopVideo = mountVideos(root), stopCycle = mountCycle(root, p), stopPhones = mountPhones(root);
   mountSlides(root);
-  const stopZoom = mountZoom(root);
-  return () => { stopVideo(); stopCycle(); stopZoom(); stopPhones(); root.querySelectorAll('.cs-slide video').forEach(v => v.pause()); };
+  const stopZoom = mountZoom(root), stopSettle = mountSettle(root), stopReveal = mountReveal(root);
+  return () => { stopVideo(); stopCycle(); stopZoom(); stopPhones(); stopSettle(); stopReveal(); root.querySelectorAll('.cs-slide video').forEach(v => v.pause()); };
+}
+
+// Scroll reveal: below the hero, each section's heading, description and media group fade up once per visit,
+// 70ms apart. Classes are added here, so without JS (or with reduced motion) everything is simply visible.
+// Transforms and opacity only: no layout shift, and videos keep their own autoplay. A scroll check also reveals
+// anything a fast scroll skipped past, so nothing is ever left hidden above the viewport.
+function mountReveal(root) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return () => {};
+  const scroller = root.closest('.project') || root, items = [];
+  root.querySelectorAll('.cs-sec:not(.cs-sec--hero)').forEach(sec => {
+    const group = [...sec.children].flatMap(c => c.matches('.cs-sys') ? [] : c.matches('.cs-two') ? [...c.children] : [c]);
+    group.forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--rv-d', `${Math.min(i, 3) * 70}ms`); items.push(el); });
+  });
+  const show = el => { el.classList.add('is-in'); io.unobserve(el); };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) show(e.target); }),
+    { root: scroller, rootMargin: '0px 0px -8% 0px' });
+  items.forEach(el => io.observe(el));
+  let raf = 0;
+  const sweep = () => { raf = 0; const lim = scroller.clientHeight; items.forEach(el => { if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < lim) show(el); }); };
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(sweep); };
+  scroller.addEventListener('scroll', onScroll, { passive: true });
+  return () => { io.disconnect(); cancelAnimationFrame(raf); scroller.removeEventListener('scroll', onScroll); };
+}
+
+// Gentle section alignment (desktop): replaces CSS proximity snapping, which pulled small wheel and trackpad
+// movements back to the section start. Only when scrolling has fully stopped within SETTLE px of a section's
+// top does the page ease onto it; anywhere else it stays exactly where the reader left it. Off for touch
+// screens (mobile.css has no snapping) and for reduced motion.
+const SETTLE = 56;
+function mountSettle(root) {
+  const scroller = root.closest('.project') || root;
+  const desk = matchMedia('(min-width: 761px) and (pointer: fine)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer = 0, busy = false, down = false;
+  const settle = () => {
+    if (busy || down || !desk.matches || calm.matches || scroller.style.overflow === 'hidden') return;
+    const head = parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0, y = scroller.scrollTop;
+    const max = scroller.scrollHeight - scroller.clientHeight;
+    let best = null;
+    root.querySelectorAll('.cs-sec').forEach(sec => {
+      if (getComputedStyle(sec).scrollSnapAlign === 'none') return;   // sections marked free-scrolling stay free
+      const t = Math.min(max, sec.getBoundingClientRect().top - scroller.getBoundingClientRect().top + y - head);
+      if (Math.abs(t - y) <= SETTLE && (best === null || Math.abs(t - y) < Math.abs(best - y))) best = t;
+    });
+    if (best === null || Math.abs(best - y) < 2) return;
+    busy = true; scroller.scrollTo({ top: best, behavior: 'smooth' });
+    setTimeout(() => { busy = false; }, 600);
+  };
+  const onScroll = () => { clearTimeout(timer); if (!busy) timer = setTimeout(settle, 220); };
+  const onDown = () => { down = true; clearTimeout(timer); }, onUp = () => { down = false; };
+  scroller.addEventListener('scroll', onScroll, { passive: true });
+  scroller.addEventListener('pointerdown', onDown); addEventListener('pointerup', onUp);
+  return () => { clearTimeout(timer); scroller.removeEventListener('scroll', onScroll); scroller.removeEventListener('pointerdown', onDown); removeEventListener('pointerup', onUp); };
 }
 
 // videos in the page play muted and looped only while on screen; videos in one group (.cs-pair) start together.

@@ -672,3 +672,29 @@ body.is-btn{cursor:pointer}
 /* 03.1 technical, media pair above the schematic (technical.mediaFirst): two equal half-width 16:9 frames; section may scroll */
 .cs .cs-pair--first .cs-panel{flex:1 1 0;min-width:0}
 .cs .cs-sec--tech:has(.cs-pair--first){scroll-snap-align:none}
+
+/* ── small laptops (761–1279px): the WORK hint would collide with the centred project name, so it steps aside */
+@media (min-width:761px) and (max-width:1279px){.wk-hint{display:none}}
+/* ── short laptop screens (toolbars, scaling, non-maximised windows): media squares follow the height budget,
+   but never shrink below a readable column width; the section grows and scrolls instead (no effect at 1440×900) */
+@media (min-width:761px){
+  .cs .cs-cols{--sq:max(calc(var(--cs-vh) - 225px - 13.4vw), 210px)}
+  .cs .cs-cols--challenge{--sq:max(calc(var(--cs-vh) - 215px - 13vw), 210px)}
+  .cs .cs-pair{--sq:min(calc((100% - 1vw) / 2), max(calc(var(--cs-vh) - 170px - 8.4vw), 220px))}
+  .cs .cs-pair--tech{--sq:max(calc(var(--cs-vh) - 210px - 25.5vw - var(--mt,0px)), 180px)}
+  .cs .cs-col{min-width:0}
+  .cs .cs-col__title{overflow-wrap:break-word;hyphens:auto}
+  .cs .cs-cols--rows .cs-col{grid-template-columns:minmax(0,1fr)}   /* a long label strip never widens a row-aligned column */
+  .cs .cs-col__fig{min-width:0}
+}
+/* scroll: native snapping off on desktop (it pulled small wheel/trackpad steps back); casestudy.js mountSettle
+   eases onto a section only when the reader stops close to its top. Keyboard and scrollbar scrolling stay native. */
+@media (min-width:761px){
+  .project{scroll-snap-type:none;overscroll-behavior:contain}
+  .cs-media,.cs-slide__media{overflow-anchor:none}
+}
+/* scroll reveal (casestudy.js mountReveal adds .rv / .is-in; no JS or reduced motion → always visible) */
+.cs .rv{opacity:0;transform:translateY(20px);transition:opacity .58s cubic-bezier(.22,.61,.36,1) var(--rv-d,0ms),transform .58s cubic-bezier(.22,.61,.36,1) var(--rv-d,0ms)}
+.cs .rv.is-in{opacity:1;transform:none}
+@media (max-width:760px){.cs .rv{transform:translateY(12px);transition-duration:.45s}}
+@media (prefers-reduced-motion:reduce){.cs .rv{opacity:1;transform:none;transition:none}}

@@ -20,7 +20,7 @@ export function createPixelWordmark(h1, { color = '#f2f2f0' } = {}) {
   function draw(c) {                                  // c: cell size in CSS px (0 = smooth DOM text)
     cell = c;
     h1.classList.toggle('is-pixel', c > 0);
-    if (!c) { ctx.clearRect(0, 0, cv.width, cv.height); return; }
+    if (!c) { ctx.clearRect(0, 0, cv.width, cv.height); cv.style.width = cv.style.height = '0px'; return; }   // collapse: a stale size would overflow after a window resize
     const r = h1.getBoundingClientRect(), F = parseFloat(getComputedStyle(h1).fontSize), pad = Math.ceil(F * 0.15);
     const W = r.width + pad * 2, H = r.height + pad * 2, dpr = Math.min(devicePixelRatio, 2);
     Object.assign(cv.style, { left: `${-pad}px`, top: `${-pad}px`, width: `${W}px`, height: `${H}px` });

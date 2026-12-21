@@ -451,9 +451,10 @@ const LIST = [
         ] },
       outcome: { name: 'CURRENT DEVELOPMENT', title: 'From observing memories to inhabiting them.',
         text: 'Currently in development, the project investigates how point-cloud rendering, custom visual effects and spatial storytelling can transform childhood memories into immersive VR environments. Ongoing development focuses on memory reconstruction, viewer interaction, cinematic transitions and real-time rendering performance.',
-        media: [                                                  // A11–A12 slideshow
+        media: [                                                  // A11–A13 slideshow
           { type: 'video', src: 'images/wwb27/current deveolopment clip 1-web.mp4', caption: 'CURRENT DEVELOPMENT — CLIP 01', alt: 'Current VR development, clip 1' },
           { type: 'video', src: 'images/wwb27/current development 2-web.mp4', caption: 'CURRENT DEVELOPMENT — CLIP 02', alt: 'Current VR development, clip 2' },
+          { type: 'video', src: 'images/wwb27/current develop sound development-web.mp4', caption: 'SOUND & NARRATIVE DEVELOPMENT', alt: 'Sound and narrative development, with audio' },
         ],
         record: { title: 'PROJECT RECORD', fields: [['PROJECT', 'Graduation Project'], ['PERIOD', '2026–2027'], ['INSTITUTION', 'Taipei Tech'],
           ['STATUS', 'IN DEVELOPMENT'], ['PREVIOUS ITERATION', 'FILE_08 — THE WORLD WAS BRIGHTER']] },
